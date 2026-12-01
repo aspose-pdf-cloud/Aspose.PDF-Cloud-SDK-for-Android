@@ -93,6 +93,9 @@ public class Cell {
   @SerializedName("HtmlFragment")
   private String htmlFragment = null;
 
+  @SerializedName("MDFragment")
+  private String mdFragment = null;
+
   @SerializedName("Images")
   private List<ImageFragment> images = null;
 
@@ -374,6 +377,24 @@ public class Cell {
     this.htmlFragment = htmlFragment;
   }
 
+  public Cell mdFragment(String mdFragment) {
+    this.mdFragment = mdFragment;
+    return this;
+  }
+
+   /**
+   * Gets or sets MD format fragment.
+   * @return mdFragment
+  **/
+  @ApiModelProperty(value = "Gets or sets MD format fragment.")
+  public String getMdFragment() {
+    return mdFragment;
+  }
+
+  public void setMdFragment(String mdFragment) {
+    this.mdFragment = mdFragment;
+  }
+
   public Cell images(List<ImageFragment> images) {
     this.images = images;
     return this;
@@ -425,12 +446,13 @@ public class Cell {
         Objects.equals(this.rowSpan, cell.rowSpan) &&
         Objects.equals(this.width, cell.width) &&
         Objects.equals(this.htmlFragment, cell.htmlFragment) &&
+        Objects.equals(this.mdFragment, cell.mdFragment) &&
         Objects.equals(this.images, cell.images);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(isNoBorder, margin, border, backgroundColor, backgroundImageFile, backgroundImageStorageFile, alignment, defaultCellTextState, paragraphs, isWordWrapped, verticalAlignment, colSpan, rowSpan, width, htmlFragment, images);
+    return Objects.hash(isNoBorder, margin, border, backgroundColor, backgroundImageFile, backgroundImageStorageFile, alignment, defaultCellTextState, paragraphs, isWordWrapped, verticalAlignment, colSpan, rowSpan, width, htmlFragment, mdFragment, images);
   }
 
 
@@ -454,6 +476,7 @@ public class Cell {
     sb.append("    rowSpan: ").append(toIndentedString(rowSpan)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("    htmlFragment: ").append(toIndentedString(htmlFragment)).append("\n");
+    sb.append("    mdFragment: ").append(toIndentedString(mdFragment)).append("\n");
     sb.append("    images: ").append(toIndentedString(images)).append("\n");
     sb.append("}");
     return sb.toString();
