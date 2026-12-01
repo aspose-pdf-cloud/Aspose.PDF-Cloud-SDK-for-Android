@@ -42,9 +42,23 @@ public enum PdfAType {
   
   PDFA1B("PDFA1B"),
   
+  PDFA2A("PDFA2A"),
+  
+  PDFA2B("PDFA2B"),
+  
+  PDFA2U("PDFA2U"),
+  
   PDFA3A("PDFA3A"),
   
-  PDFA3B("PDFA3B");
+  PDFA3B("PDFA3B"),
+  
+  PDFA3U("PDFA3U"),
+  
+  PDFA4("PDFA4"),
+  
+  PDFA4E("PDFA4E"),
+  
+  PDFA4F("PDFA4F");
 
   private String value;
 
